@@ -106,7 +106,7 @@ function inject(item) {
         <p class="text1">price: ${item.price}</p>
         <p class="text1 amount-display">amount: ${item.amount || 0}</p>
         <button class="StandardButton">Add to Cart</button>
-        <button class="RemoveButton">Remove from Cart</button>
+        <button class="RemoveButton">Remove 🗑️</button>
       </div> `,
   );
 

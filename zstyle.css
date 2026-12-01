@@ -44,31 +44,41 @@ body,
 }
 .StandardButton {
     font-size: 20px;
-    color:orange;
+    color:rgb(167, 76, 40);
     background-color: rgba(60, 60, 60);
     font-family: "Rye", serif;
     font-weight: 400;
     font-style: normal;
     width: 180px;
+    height: 50px;
 
     transition: transform 0.3s ease;
 }
 .StandardButton:hover{
     cursor: pointer;
-    transform: translateX(10px);
+    transform: translateX(-10px);
     color:rgb(255, 120, 42);
 }
-.StandardButton {
+
+
+.RemoveButton {
     font-size: 20px;
-    color:rgb(223, 219, 212);
-    background-color: rgb(167, 76, 40);
+    color:rgb(167, 76, 40);
+    background-color: rgba(60, 60, 60);
     font-family: "Rye", serif;
     font-weight: 400;
     font-style: normal;
     width: 180px;
+    height: 50px;
 
     transition: transform 0.3s ease;
 }
+.RemoveButton:hover{
+    cursor: pointer;
+    transform: translateX(10px);
+    color:rgb(255, 120, 42);
+}
+
 .container {
     display: flex;
     flex-direction: row;
