@@ -120,5 +120,15 @@ body,
     font-size: 40px;
 }
 .cart-button{
+    font-size: 30px;
+    margin: 500px;
+    border-radius: 10px; 
+    width: 100px;
+}
+.filter-button{
     font-size: 20px;
+    color: orange;
+    margin: 5px;
+    border-radius: 10px; 
+    width: 150px;
 }

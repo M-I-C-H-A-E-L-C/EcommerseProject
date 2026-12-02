@@ -1,24 +1,24 @@
 
 const product = [
-    {name: "Mr Whalen", price: 67000000, img: "images/1WhalenMichael.jpg"},
-    {name: "Tung^3", price: 67, img: "images/2TripleT.jpg"},
-    {name: "Naruto", price: 15.99, img: "images/Naruto.webp"},
-    {name: "Sasuke", price: 15.99, img: "images/Sasuke.gif"},
-    {name: "Ichigo", price: 15.99, img: "images/Ichigo.gif"},
-    {name: "Orihime", price: 15.99, img: "images/Orihime.gif"},
-    {name: "Itadori", price: 15.99, img: "images/Itadori.webp"},
-    {name: "Gojo", price: 20.99, img: "images/Gojo.webp"},
-    {name: "Sukuna", price: 20.99, img: "images/Sukuna.webp"},
-    {name: "Gon", price: 15.99, img: "images/Gon.gif"},
-    {name: "Killua", price: 15.99, img: "images/Killua.gif"},
-    {name: "Kurapika", price: 15.99, img: "images/Kurapika.webp"},
-    {name: "Leorio", price: 15.99, img: "images/Leorio.gif"},
-    {name: "Goku", price: 15.99, img: "images/Goku.gif"},
-    {name: "Vegeta-ble", price: 15.99, img: "images/Vegeta.gif"},
-    {name: "Chi-Chi", price: 15.99, img: "images/Chi-Chi.gif"},
-    {name: "Gohan", price: 15.99, img: "images/Gohan.gif"},
-    {name: "Pickle-o", price: 15.99, img: "images/Pickle-o.jpg"},
-    {name: "Cat", price: 15.99, img: "images/Cat.gif"},
+    {name: "Mr Whalen", price: 67000000, img: "images/1WhalenMichael.jpg", category: "Real"},
+    {name: "Tung^3", price: 67, img: "images/2TripleT.jpg", category: "Brainrot"},
+    {name: "Naruto", price: 15.99, img: "images/Naruto.webp", category: "Anime"},
+    {name: "Sasuke", price: 15.99, img: "images/Sasuke.gif", category: "Anime"},
+    {name: "Ichigo", price: 15.99, img: "images/Ichigo.gif", category: "Anime"},
+    {name: "Orihime", price: 15.99, img: "images/Orihime.gif", category: "Anime"},
+    {name: "Itadori", price: 15.99, img: "images/Itadori.webp", category: "Anime"},
+    {name: "Gojo", price: 20.99, img: "images/Gojo.webp", category: "Anime"},
+    {name: "Sukuna", price: 20.99, img: "images/Sukuna.webp", category: "Anime"},
+    {name: "Gon", price: 15.99, img: "images/Gon.gif", category: "Anime"},
+    {name: "Killua", price: 15.99, img: "images/Killua.gif", category: "Anime"},
+    {name: "Kurapika", price: 15.99, img: "images/Kurapika.webp", category: "Anime"},
+    {name: "Leorio", price: 15.99, img: "images/Leorio.gif", category: "Anime"},
+    {name: "Goku", price: 15.99, img: "images/Goku.gif", category: "Anime"},
+    {name: "Vegeta-ble", price: 15.99, img: "images/Vegeta.gif", category: "Anime"},
+    {name: "Chi-Chi", price: 15.99, img: "images/Chi-Chi.gif", category: "Anime"},
+    {name: "Gohan", price: 15.99, img: "images/Gohan.gif", category: "Anime"},
+    {name: "Pickle-o", price: 15.99, img: "images/Pickle-o.jpg", category: "Anime"},
+    {name: "Cat", price: 15.99, img: "images/Cat.gif", category: "Anime"},
 ];
 
 let stuff_u_buy = [];
@@ -100,7 +100,7 @@ function inject(item) {
   const container = document.querySelector(".container");
   container.insertAdjacentHTML(
     "beforeend",
-    `<div class="card" data-item="${item.name}">
+    `<div class="card" data-item="${item.name}" data-category="${item.category}">
         <h2 class="StandardText">${item.name}</h2>
         <img class = "Image" src="${item.img}" alt="" />
         <p class="text1">price: ${item.price}</p>
@@ -187,3 +187,22 @@ document.getElementById("Render-Cart").addEventListener("click", function(event)
     isCartVisible = true;
   }
 });
+
+function filterByCat(category) {
+  document.querySelectorAll(".card").forEach((card) => {
+    let cardCat = card.getAttribute("data-category");
+    if (category === cardCat || category === "all") {
+      card.style.display = "";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+filterByCat("all");
+
+Array.from(document.getElementsByClassName("filter-button")).forEach((button) =>{
+  button.addEventListener("click", function(event){
+    
+    filterByCat(event.target.getAttribute("data-filter"));
+  })
+})
