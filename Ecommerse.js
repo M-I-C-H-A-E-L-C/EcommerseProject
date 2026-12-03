@@ -70,7 +70,8 @@ function renderCart() {
   cartList.insertAdjacentHTML(
     "beforeend",
     `<li class="items-in-cart">
-      ${item.name} — $${item.price} x ${item.amount} = $${itemTotal}
+      ${item.name} — $${item.price} x${item.amount} = $${itemTotal}
+      <button class="RemoveButton" data-item="${item.name}">Remove 1🗑️</button>
     </li>`
   );
 });
@@ -78,6 +79,24 @@ function renderCart() {
     "beforeend",
     `<li class="Cart_Total">Total: $${Math.abs(cart_total).toFixed(2)}</li>`
   );
+
+  Array.from(cartList.getElementsByClassName("RemoveButton")).forEach((button) => {
+      button.addEventListener("click", function (event) {
+        const card = event.target.closest(".card");
+        const itemName = event.target.getAttribute("data-item");
+
+        removing(1, itemName);
+
+        const cartItem = stuff_u_buy.find((item) => item.name === itemName);
+        const currentAmount = cartItem ? cartItem.amount : 0;
+        card.querySelector(".amount-display").textContent = `amount: ${currentAmount}`;
+
+        renderCart();
+        
+        console.log("Cart: ", stuff_u_buy);
+        console.log(`Cart's total price: $${Math.abs(cart_total).toFixed(2)}`);
+  });
+  })
 
 }
 
@@ -130,11 +149,14 @@ buttons.forEach((button) =>
     console.log("Cart: ", stuff_u_buy);
     console.log(`Cart's total price: $${Math.abs(cart_total).toFixed(2)}`);
 
+    renderCart();
+
 
   })
 );
 
 const removeButtons = document.querySelectorAll(".RemoveButton");
+
 
 removeButtons.forEach((button) =>
   button.addEventListener("click", function (event) {
@@ -147,10 +169,8 @@ removeButtons.forEach((button) =>
     const currentAmount = cartItem ? cartItem.amount : 0;
     card.querySelector(".amount-display").textContent = `amount: ${currentAmount}`;
 
-    if (isCartVisible) {
-      renderCart();
-    }
-
+    renderCart();
+    
     console.log("Cart: ", stuff_u_buy);
     console.log(`Cart's total price: $${Math.abs(cart_total).toFixed(2)}`);
   })
