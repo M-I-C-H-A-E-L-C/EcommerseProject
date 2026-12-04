@@ -82,17 +82,13 @@ function renderCart() {
 
   Array.from(cartList.getElementsByClassName("RemoveButton")).forEach((button) => {
       button.addEventListener("click", function (event) {
-        const card = event.target.closest(".card");
+
         const itemName = event.target.getAttribute("data-item");
 
         removing(1, itemName);
 
-        const cartItem = stuff_u_buy.find((item) => item.name === itemName);
-        const currentAmount = cartItem ? cartItem.amount : 0;
-        card.querySelector(".amount-display").textContent = `amount: ${currentAmount}`;
-
         renderCart();
-        
+
         console.log("Cart: ", stuff_u_buy);
         console.log(`Cart's total price: $${Math.abs(cart_total).toFixed(2)}`);
   });
